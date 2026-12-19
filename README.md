@@ -1,0 +1,2 @@
+# Tangaza AI • Fashion Studio
+Open index.html or serve this folder as a static site. No build, keys, cookies, backend or paid APIs. English and Kiswahili. Browser canvas exports JPEG campaign artwork. The prompt tab prepares instructions for a separate image model; no automated virtual try-on is included. Product images remain in memory on this device. The four looks are illustrative AI-generated references.
