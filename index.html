@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tangaza AI — Fashion Studio</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="#" aria-label="Tangaza AI"><img src="logo.svg" alt="Tangaza AI"></a><nav><a href="#" class="active" data-sw="Studio ya mitindo">Fashion Studio</a><a href="#looks" data-sw="Mitindo">Looks</a><button onclick="help.showModal()" data-sw="Jinsi ya kutumia">How it works</button></nav><div class="tools"><button id="lang">◎ &nbsp; SW</button><button class="orange" onclick="edit()"><span data-sw="Anza">Create</span> &nbsp;↗</button></div></header>
+<main><section id="hero"><div><small><i></i> TANGAZA AI &nbsp; / &nbsp; <span data-sw="STUDIO YA MITINDO">FASHION STUDIO</span></small>
+<h1><span data-sw="VAZI MOJA.">ONE GARMENT.</span><br><em data-sw="KAMPENI NZIMA.">A FULL CAMPAIGN.</em></h1>
+<p data-sw="Badili picha ya vazi lako kuwa tangazo la Instagram au WhatsApp.">Turn your clothing photo into an ad for Instagram or WhatsApp.</p>
+<button id="upload" class="orange" onclick="choose()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg><span data-sw="Pakia picha ya vazi">Upload garment photo</span></button>
+<button class="demo" onclick="edit()" data-sw="Jaribu mfano →">Try a sample →</button></div></section>
+<section id="looks"><div class="row"><h2 data-sw="Chagua mtindo">Choose a look</h2><button onclick="help.showModal()" data-sw="Jinsi ya kutumia ↗">How it works ↗</button></div><div id="cards"></div></section>
+</main>
+<footer>TANGAZA AI &nbsp; / &nbsp; TANZANIA <button onclick="help.showModal()" data-sw="Faragha na msaada">Privacy & help</button></footer>
+<input hidden type="file" accept="image/jpeg,image/png,image/webp" id="file">
+<dialog id="help"><div class="row"><h2 data-sw="Jinsi ya kutumia">How it works</h2><button class="x" onclick="help.close()">×</button></div>
+<h3 data-sw="01 / Chagua picha">01 / Choose a photo</h3><p data-sw="Pakia picha ya JPG, PNG au WebP hadi MB 15. Picha yako inabaki kwenye kifaa hiki.">Drop a JPG, PNG or WebP onto the page or upload one up to 15 MB. Photos stay in this tab and disappear on refresh.</p>
+<h3 data-sw="02 / Tengeneza tangazo">02 / Style your ad</h3><p data-sw="Chagua mtindo, weka bei na mawasiliano, kisha pakua JPG bila malipo.">Pick a look for the colours and typography. Add price and contact details, then download a free JPG. Sample models are AI illustrations.</p>
+<h3 data-sw="03 / Picha mpya kwa AI">03 / Optional AI shoot</h3><p data-sw="Nakili maelekezo kwenye zana yako ya AI pamoja na picha. Studio hii haibadilishi nguo za modeli moja kwa moja. Zana nyingine zinaweza kutoza.">Copy the shoot prompt into an image tool with your garment photo. This studio does not automatically dress a model. External tools may charge. Verify the details before posting.</p></dialog>
+<dialog id="editor"><div class="row"><h2 data-sw="Studio ya mitindo">Fashion Studio</h2><button class="x" onclick="editor.close()" aria-label="Close">×</button></div>
+<div class="workspace"><canvas id="art" width="1080" height="1350"></canvas><div class="panel">
+<button id="replace" onclick="choose()" data-sw="↑ Pakia picha yako">↑ Upload your photo</button>
+<div id="choices"></div><button id="ai" data-sw="✦ AI • Badili mandhari ya picha ya mtu">✦ AI • Replace portrait background</button><small id="status" role="status" data-sw="Kwa picha ya mtu aliyevaa vazi.">For photos of a person wearing the garment.</small>
+<label><span data-sw="Ukubwa">Format</span><select id="format"><option value="1350">Instagram • 4:5</option><option value="1920">Story / Status • 9:16</option><option value="1080">Square • 1:1</option></select></label>
+<label><span data-sw="Jina la bidhaa">Product name</span><input maxlength="40" id="title" placeholder="Mavazi"></label>
+<label><span data-sw="Bei (TSh)">Price (TSh)</span><input id="price" inputmode="numeric" maxlength="10" placeholder="45,000"></label>
+<label><span data-sw="Mawasiliano">Contact / call to action</span><input id="contact" maxlength="50" placeholder="@yourshop"></label>
+<label><span data-sw="Kuza picha">Zoom</span><input id="zoom" type="range" min="100" max="230" value="100"></label>
+<button class="orange" id="save" data-sw="Pakua tangazo ↓">Download ad ↓</button>
+<details><summary data-sw="✦ Maelekezo ya kupiga picha kwa AI">✦ AI photoshoot prompt</summary><p data-sw="Tumia maelekezo na picha yako kwenye zana ya AI. Huenda ikatoza.">Use this prompt with your photo in an external image tool. Charges may apply.</p><textarea id="promptBox" readonly rows="6"></textarea><button id="copy" data-sw="Nakili">Copy prompt</button></details>
+</div></div></dialog>
+<script src="ai/selfie_segmentation.js"></script><script src="studio.js"></script></body></html>
+
